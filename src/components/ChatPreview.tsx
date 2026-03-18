@@ -8,7 +8,7 @@ export default function ChatPreview() {
   const { config, messages, generating } = useStore()
   const phoneRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
-  const [scale, setScale] = useState(1)
+  const [scale, setScale] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768 ? 0.8 : 1)
 
   const handleExport = async () => {
     if (!phoneRef.current) return
@@ -60,8 +60,8 @@ export default function ChatPreview() {
   return (
     <div className="flex flex-col h-full w-full relative group/preview">
       {/* Top Toolbar - Floating Top Right */}
-      <div className="absolute top-4 right-4 z-50 flex items-center gap-2 pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px] group-hover/preview:opacity-100 group-hover/preview:translate-y-0">
-        <div className="bg-white/90 backdrop-blur-md shadow-lg shadow-indigo-500/10 border border-white/50 rounded-xl p-1 flex items-center gap-1 pointer-events-auto">
+      <div className="absolute top-4 right-4 z-50 flex items-center gap-2 transition-all duration-300 md:opacity-0 md:translate-y-[-10px] group-hover/preview:opacity-100 group-hover/preview:translate-y-0">
+        <div className="bg-white/90 backdrop-blur-md shadow-lg shadow-indigo-500/10 border border-white/50 rounded-xl p-1 flex items-center gap-1">
           
           <div className="px-3 flex items-center gap-2 border-r border-gray-100">
              <div className={`w-1.5 h-1.5 rounded-full ${generating ? 'bg-amber-400 animate-pulse' : msgCount > 0 ? 'bg-emerald-500' : 'bg-slate-300'}`} />

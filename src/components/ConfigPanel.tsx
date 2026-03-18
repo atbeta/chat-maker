@@ -102,10 +102,10 @@ function Section({
   const [isOpen, setIsOpen] = useState(defaultOpen)
 
   return (
-    <div className="border border-gray-100 rounded-2xl bg-white/50 overflow-hidden transition-all duration-300 hover:shadow-sm hover:border-gray-200">
+    <div className="border border-gray-100 rounded-2xl bg-white overflow-hidden transition-all duration-300 hover:shadow-md shadow-sm">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-4 bg-white/80 backdrop-blur-sm"
+        className="w-full flex items-center justify-between p-4 bg-white hover:bg-gray-50/50 transition-colors"
       >
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-xl transition-colors ${isOpen ? 'bg-indigo-50 text-indigo-600' : 'bg-gray-50 text-gray-500'}`}>
@@ -148,10 +148,10 @@ export default function ConfigPanel({ onGenerate }: Props) {
   const { config, setConfig, generating } = useStore()
 
   return (
-    <div className="flex flex-col h-full bg-white/50">
-      <ProviderSettings />
+    <div className="absolute inset-0 flex flex-col bg-transparent">
       
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 [&::-webkit-scrollbar]:w-0">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 space-y-4 [&::-webkit-scrollbar]:w-0">
+        <ProviderSettings />
         
         {/* 角色设定 Section */}
         <Section 
@@ -349,7 +349,7 @@ export default function ConfigPanel({ onGenerate }: Props) {
       </div>
 
       {/* Action Footer */}
-      <div className="p-4 bg-white/80 backdrop-blur-md border-t border-gray-100 z-10">
+      <div className="p-4 md:p-6 bg-white/80 md:bg-transparent backdrop-blur-md border-t border-gray-200 z-10 shrink-0">
         <button
           onClick={onGenerate}
           disabled={generating || !config.plot.trim()}

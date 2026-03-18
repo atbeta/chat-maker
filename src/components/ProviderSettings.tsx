@@ -11,40 +11,49 @@ export default function ProviderSettings() {
   const meta = getProvider(providerConfig.id)
 
   return (
-    <div className="border-b border-gray-200">
-      {/* Collapsed summary bar */}
+    <div className="border border-gray-100 rounded-2xl bg-white overflow-hidden transition-all duration-300 hover:shadow-md shadow-sm">
       <button
-        className="w-full flex items-center justify-between px-6 py-3 hover:bg-gray-50 transition-colors"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between p-4 bg-white hover:bg-gray-50/50 transition-colors"
       >
-        <div className="flex items-center gap-2">
-          <span className="text-base text-indigo-600">
+        <div className="flex items-center gap-3">
+          <div className={`p-2 rounded-xl transition-colors ${open ? 'bg-indigo-50 text-indigo-600' : 'bg-gray-50 text-gray-500'}`}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-          </span>
-          <span className="text-sm font-medium text-gray-700">{meta.name}</span>
-          <span className="text-xs text-gray-400 font-mono truncate max-w-[140px]">
-            {providerConfig.model || '未设置模型'}
-          </span>
+          </div>
+          <div className="flex flex-col items-start">
+            <span className="font-bold text-gray-800">{meta.name}</span>
+            <span className="text-[10px] text-gray-400 font-mono truncate max-w-[120px]">
+              {providerConfig.model || '未设置模型'}
+            </span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {providerConfig.apiKey ? (
-            <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">已配置</span>
+            <span className="text-[10px] font-medium bg-green-50 text-green-600 px-2 py-1 rounded-md">已配置</span>
           ) : (
-            <span className="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">未配置</span>
+            <span className="text-[10px] font-medium bg-amber-50 text-amber-600 px-2 py-1 rounded-md">未配置</span>
           )}
-          <svg
-            width="14" height="14" viewBox="0 0 24 24" fill="none"
-            className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          <svg 
+            className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            stroke="currentColor"
           >
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </button>
 
-      {open && (
-        <div className="px-6 pb-5 space-y-4 bg-gray-50 border-t border-gray-100">
+      <div 
+        className={`transition-all duration-300 ease-in-out overflow-hidden ${
+          open ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="p-4 pt-0 space-y-4">
+          <div className="h-px bg-gray-100 mb-4" />
+          
           {/* Provider dropdown */}
           <div>
             <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mt-4 mb-1.5">
@@ -133,7 +142,7 @@ export default function ProviderSettings() {
             <p className="text-xs text-gray-400 mt-1">API Key 将加密存储在本地，下次访问无需重新输入</p>
           </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
